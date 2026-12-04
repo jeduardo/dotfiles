@@ -163,7 +163,6 @@ packages:
       - bat
       - btop
       - direnv
-      - cadaver
       - fastfetch
       - fzf
       - git
@@ -182,7 +181,6 @@ packages:
         common:
           - btop
           - direnv
-          - cadaver
           - fastfetch
           - git
           - htop
