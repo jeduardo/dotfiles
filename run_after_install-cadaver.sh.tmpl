@@ -54,6 +54,12 @@ if ! (cd "$work_dir" && printf '%s  %s\n' "$digest" "$archive" |
   fail "Checksum verification failed for $archive"
 fi
 
+member=$(LC_ALL=C tar -tvzf "$work_dir/$archive" cadaver-rs) ||
+  fail "No cadaver-rs binary in $archive"
+if [[ $member == *$'\n'* || $member != -*' cadaver-rs' ]]; then
+  fail "Expected one regular cadaver-rs file in $archive"
+fi
+
 install_dir=$HOME/.local/bin
 destination=$install_dir/cadaver
 [[ ! -d $destination ]] || fail "Destination is a directory: $destination"
