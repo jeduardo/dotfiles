@@ -4,7 +4,7 @@
 
 Install the latest stable `jeduardo/cadaver-rs` release at
 `~/.local/bin/cadaver` when chezmoi applies the dotfiles. No `sudo`, source
-build, or package list changes are required.
+build, or manual install step is required.
 
 ## Approaches
 
@@ -27,4 +27,5 @@ build, or package list changes are required.
   alone. An unavailable download, missing checksum, or failed check must
   leave any installed binary untouched.
 - Use shell and standard host utilities. Do not execute the downloaded
-  binary during installation. Leave the existing package lists alone.
+  binary during installation. Include the existing removal of Homebrew's
+  `cadaver` from the macOS package list. Leave other package lists alone.

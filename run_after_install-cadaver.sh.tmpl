@@ -1,0 +1,70 @@
+#!{{ default "/bin/bash" (index . "bash") }}
+set -euo pipefail
+
+case "$(uname -s):$(uname -m)" in
+  Darwin:arm64|Darwin:aarch64) target=aarch64-apple-darwin ;;
+  Darwin:x86_64) target=x86_64-apple-darwin ;;
+  Linux:x86_64)
+    [[ $(getconf GNU_LIBC_VERSION 2>/dev/null) == 'glibc '* ]] || exit 0
+    target=x86_64-unknown-linux-gnu
+    ;;
+  *) exit 0 ;;
+esac
+
+fail() {
+  printf 'cadaver installer: %s\n' "$1" >&2
+  exit 1
+}
+
+fetch() {
+  curl -q -fsSL --proto '=https' --proto-redir '=https' \
+    --connect-timeout 10 --max-time 120 "$@"
+}
+
+releases=https://github.com/jeduardo/cadaver-rs/releases
+release_url=$(fetch -I -o /dev/null -w '%{url_effective}' "$releases/latest")
+tag=${release_url#"$releases/tag/"}
+[[ $tag =~ ^cadaver-rs-v[0-9]+\.[0-9]+\.[0-9]+$ ]] ||
+  fail "Unexpected release URL: $release_url"
+
+archive=$tag-$target.tar.gz
+assets=$releases/download/$tag
+work_dir=$(mktemp -d)
+staged=
+cleanup() {
+  if [[ -n $staged ]]; then rm -f -- "$staged"; fi
+  rm -rf -- "$work_dir"
+}
+trap cleanup EXIT
+trap 'exit 1' HUP INT TERM
+
+fetch -o "$work_dir/SHA256SUMS.txt" "$assets/SHA256SUMS.txt"
+digest=$(awk -v name="$archive" '$2 == name { print $1 }' \
+  "$work_dir/SHA256SUMS.txt")
+[[ $digest =~ ^[a-fA-F0-9]{64}$ ]] || fail "No checksum for $archive"
+fetch -o "$work_dir/$archive" "$assets/$archive"
+
+if command -v sha256sum >/dev/null 2>&1; then
+  checksum=(sha256sum)
+else
+  checksum=(shasum -a 256)
+fi
+if ! (cd "$work_dir" && printf '%s  %s\n' "$digest" "$archive" |
+  "${checksum[@]}" -c - >/dev/null); then
+  fail "Checksum verification failed for $archive"
+fi
+
+install_dir=$HOME/.local/bin
+destination=$install_dir/cadaver
+[[ ! -d $destination ]] || fail "Destination is a directory: $destination"
+mkdir -p -- "$install_dir"
+staged=$(mktemp "$install_dir/.cadaver.XXXXXXXX")
+tar -xOzf "$work_dir/$archive" cadaver-rs > "$staged"
+[[ -s $staged ]] || fail "Release contains an empty binary: $archive"
+chmod -- 755 "$staged"
+if [[ -f $destination && -x $destination ]] &&
+  cmp -s "$staged" "$destination"; then
+  exit 0
+fi
+mv -f -- "$staged" "$destination"
+printf 'Installed %s at %s\n' "$tag" "$destination"
