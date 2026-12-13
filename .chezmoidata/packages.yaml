@@ -94,6 +94,8 @@ packages:
       - desktoppr
       - drawio
       - firefox
+      - font-atkinson-hyperlegible-mono
+      - font-atkinson-hyperlegible-next
       - font-anonymice-powerline
       - font-consolas-for-powerline
       - font-dejavu-sans-mono-for-powerline
