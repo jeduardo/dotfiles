@@ -184,6 +184,7 @@ packages:
           - btop
           - direnv
           - fastfetch
+          - gh
           - git
           - htop
           - lftp
