@@ -153,7 +153,10 @@ function bat_theme {
 }
 
 function bat {
-  command bat --color=always --theme="$(bat_theme)" --paging=never --style=plain "$@"
+  local color=never
+  [[ -t 1 ]] && color=always
+  command bat --color="$color" \
+    --theme="$(bat_theme)" --paging=never --style=plain "$@"
 }
 
 alias cat=bat
