@@ -1,0 +1,26 @@
+# name: Tokyo Night Storm
+# description: Tokyo Night Storm interface colors
+chroma-style = tokyonight-storm
+color-accent = #7aa2f7
+color-border = #414868
+color-normal = #c0caf5
+color-muted = #565f89
+color-selected-fg = #c0caf5
+color-selected-bg = #2e3c64
+color-annotation = #e0af68
+color-cursor-fg = #1d202f
+color-cursor-bg = #7aa2f7
+color-add-fg = #9ece6a
+color-add-bg = #1c2b22
+color-remove-fg = #f7768e
+color-remove-bg = #36212b
+color-word-add-bg = #2e4a38
+color-word-remove-bg = #49303a
+color-modify-fg = #e0af68
+color-modify-bg = #342f26
+color-status-fg = #1d202f
+color-status-bg = #7aa2f7
+color-search-fg = #1d202f
+color-search-bg = #e0af68
+color-tree-bg = #1f2335
+color-diff-bg = #24283b
