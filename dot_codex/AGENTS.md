@@ -40,6 +40,8 @@
   at 80 columns.
 - Don't wrap GitHub issues, PR descriptions, or comments. Write each
   paragraph as one line and let GitHub wrap it.
+- Do not manually wrap chat replies or Joplin additions. Let the terminal or
+  app handle line wrapping.
 
 # Writing style
 
