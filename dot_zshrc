@@ -154,8 +154,16 @@ function bat_theme {
 
 function bat {
   local color=never
+  local bat_command
   [[ -t 1 ]] && color=always
-  command bat --color="$color" \
+  if whence -p bat >/dev/null 2>&1; then
+    bat_command=bat
+  elif whence -p batcat >/dev/null 2>&1; then
+    bat_command=batcat
+  else
+    return 127
+  fi
+  command "$bat_command" --color="$color" \
     --theme="$(bat_theme)" --paging=never --style=plain "$@"
 }
 

@@ -5,5 +5,11 @@
 # day: {{ include "private_dot_config/bat/themes/tokyonight_day.tmTheme" | sha256sum }}
 
 if command -v bat >/dev/null 2>&1; then
-  bat cache --build
+  bat_command=bat
+elif command -v batcat >/dev/null 2>&1; then
+  bat_command=batcat
+fi
+
+if [ -n "$bat_command" ]; then
+  "$bat_command" cache --build
 fi
