@@ -239,5 +239,4 @@ copy() {
 # export LESS=-R
 export PAGER=most
 export POWERLINE_NERD_FONTS=1
-# Keep the chezmoi Codex wrapper ahead of package-manager launchers.
 export PATH="$HOME/bin:$HOME/.local/bin:$HOME/.cargo/bin:$PATH"

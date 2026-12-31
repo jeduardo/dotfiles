@@ -88,7 +88,6 @@ packages:
       - yq
     casks:
       - brave-browser
-      - codex
       - calibre
       - container
       - desktoppr
