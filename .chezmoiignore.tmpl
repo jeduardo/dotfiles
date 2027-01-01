@@ -1,3 +1,7 @@
 # Ignoring convenience files from the repo
 README.md
 setup.sh
+
+{{ if ne .chezmoi.os "darwin" -}}
+private_Library
+{{ end -}}
