@@ -78,7 +78,6 @@ packages:
       - snyk-cli
       - stern
       - termaid
-      - the_silver_searcher
       - tmux
       - tree
       - ttl
